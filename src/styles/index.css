@@ -1,0 +1,256 @@
+/* Tailwind base layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Global Resets & Base Styles ─── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#f2e9d0] text-gray-900 font-sans antialiased transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-[#080c14] text-[#f0f4ff];
+  }
+}
+
+/* ─── Custom Utilities & Animations ─── */
+@layer utilities {
+  .glass-card {
+    @apply bg-[#f8f1e1]/70 dark:bg-white/[0.04] backdrop-blur-xl border border-black/5 dark:border-white/[0.08] rounded-2xl shadow-sm;
+  }
+
+  .section-padding {
+    @apply py-20 px-6 md:px-12 lg:px-24 xl:px-32;
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg dark:hover:shadow-indigo-500/10;
+  }
+}
+
+/* ─── Animated Background Canvas (Dark Mode Only) ─── */
+.dark .bg-canvas {
+  position: fixed; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse at 20% 20%, rgba(108,99,255,0.18) 0%, transparent 55%),
+              radial-gradient(ellipse at 80% 70%, rgba(0,212,255,0.12) 0%, transparent 50%),
+              radial-gradient(ellipse at 55% 50%, rgba(255,90,150,0.07) 0%, transparent 45%),
+              #080c14;
+  animation: bgShift 10s ease-in-out infinite alternate;
+}
+@keyframes bgShift {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ─── Hero Photo Animations ─── */
+.hero-photo-wrap {
+  flex-shrink: 0; position: relative;
+  width: 240px; height: 240px;
+}
+@media (min-width: 768px) {
+  .hero-photo-wrap {
+    width: 320px; height: 320px;
+  }
+}
+.hero-photo-glow {
+  position: absolute; inset: -20px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(108,99,255,0.35) 0%, rgba(0,212,255,0.15) 50%, transparent 75%);
+  animation: glowPulse 4s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%,100% { transform:scale(1); opacity:0.7; }
+  50%      { transform:scale(1.08); opacity:1; }
+}
+.hero-photo-ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid transparent;
+  background: linear-gradient(var(--bg-ring, #f2e9d0), var(--bg-ring, #f2e9d0)) padding-box,
+              linear-gradient(135deg, #6C63FF, #00D4FF) border-box;
+  animation: rotateSlow 12s linear infinite;
+}
+.dark .hero-photo-ring {
+  --bg-ring: #080c14;
+}
+@keyframes rotateSlow { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+.hero-photo {
+  position: absolute; inset: 8px; border-radius: 50%;
+  overflow: hidden; border: 3px solid rgba(255,255,255,0.06);
+}
+.hero-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+}
+
+/* ─── Floating Tag Wrapper + Pill ─── */
+/*
+ * Structure:
+ *   .floating-tag-wrap   — position:absolute, holds the pill + tooltip unit
+ *   .ft-pill             — the visible tag label
+ *   .ft-tooltip          — the achievement card, always outside the pill
+ */
+.floating-tag-wrap {
+  position: absolute;
+  /* Float animation on the whole unit (pill + tooltip move together) */
+  animation: float 6s ease-in-out infinite;
+  z-index: 10;
+  /* Needed so the tooltip can use position:absolute relative to the wrapper */
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* The visible pill label */
+.ft-pill {
+  background: rgba(13,19,33,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 12px;
+  padding: 7px 13px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #f0f4ff;
+  white-space: nowrap;
+  position: relative; /* so z-index works above the tooltip shadow */
+  z-index: 2;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.floating-tag-wrap:hover .ft-pill,
+.floating-tag-wrap:focus .ft-pill {
+  border-color: rgba(108,99,255,0.5);
+  box-shadow: 0 0 12px rgba(108,99,255,0.25);
+}
+
+/*
+ * Tag positions — well-spaced so portal tooltips opening above/below
+ * one pill never visually cover a neighbouring pill.
+ * Right side: top → mid → bottom with even gaps.
+ * Left side:  upper → lower with generous spacing.
+ */
+.ft1 { top: 2%;     right: -24px;  animation-delay: 0s; }    /* top-right   */
+.ft2 { top: 40%;    right: -44px;  animation-delay: 1.6s; }  /* mid-right   */
+.ft3 { bottom: 2%;  right: -22px;  animation-delay: 3.2s; }  /* bot-right   */
+.ft4 { bottom: 22%; left: -36px;   animation-delay: 0.9s; }  /* lower-left  */
+.ft5 { top: 5%;     left: -20px;   animation-delay: 2.4s; }  /* upper-left  */
+
+@keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+/* ─── Portal Tooltip (position:fixed — injected at document.body) ─────────
+ *
+ * Rendered via React's createPortal, so it escapes ALL parent stacking
+ * contexts (.hero-photo-wrap, .hero-photo-glow, etc.) and is guaranteed
+ * to render above every other element on the page.
+ *
+ * Position (top/left) is computed in JS using getBoundingClientRect.
+ * ───────────────────────────────────────────────────────────────────────── */
+.ft-tooltip-portal {
+  position: fixed;
+  z-index: 99999;           /* absolute highest — above everything */
+  width: 260px;
+  background: rgba(8, 12, 26, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  pointer-events: none;     /* non-interactive — does not steal mouse events */
+  box-shadow:
+    0 12px 40px rgba(0,0,0,0.6),
+    0 0 0 1px rgba(108,99,255,0.10);
+  /* Simple fade + scale — 200ms, no bounce, no slide */
+  animation: ftFade 0.2s ease-out forwards;
+}
+@keyframes ftFade {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Tooltip content elements */
+.ft-tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+}
+.ft-tooltip-icon {
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.ft-tooltip-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f0f4ff;
+  letter-spacing: 0.01em;
+}
+.ft-tooltip-desc {
+  font-size: 0.71rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(200, 210, 240, 0.85);
+  margin: 0;
+}
+
+/* ─── Timeline Bike & Trail Animations (6 nodes) ─── */
+@keyframes bikeJourney {
+  0%    { offset-distance: 0%;   opacity: 1; }
+  5.9%  { offset-distance: 0%;   opacity: 1; }
+  17.6% { offset-distance: 20%;  opacity: 1; }
+  23.5% { offset-distance: 20%;  opacity: 1; }
+  35.3% { offset-distance: 40%;  opacity: 1; }
+  41.2% { offset-distance: 40%;  opacity: 1; }
+  52.9% { offset-distance: 60%;  opacity: 1; }
+  58.8% { offset-distance: 60%;  opacity: 1; }
+  70.6% { offset-distance: 80%;  opacity: 1; }
+  76.5% { offset-distance: 80%;  opacity: 1; }
+  88.2% { offset-distance: 100%; opacity: 1; }
+  94.1% { offset-distance: 100%; opacity: 0; }
+  99.9% { offset-distance: 0%;   opacity: 0; }
+  100%  { offset-distance: 0%;   opacity: 1; }
+}
+@keyframes trailJourney {
+  0%    { stroke-dashoffset: 100; opacity: 1; }
+  5.9%  { stroke-dashoffset: 100; opacity: 1; }
+  17.6% { stroke-dashoffset: 80;  opacity: 1; }
+  23.5% { stroke-dashoffset: 80;  opacity: 1; }
+  35.3% { stroke-dashoffset: 60;  opacity: 1; }
+  41.2% { stroke-dashoffset: 60;  opacity: 1; }
+  52.9% { stroke-dashoffset: 40;  opacity: 1; }
+  58.8% { stroke-dashoffset: 40;  opacity: 1; }
+  70.6% { stroke-dashoffset: 20;  opacity: 1; }
+  76.5% { stroke-dashoffset: 20;  opacity: 1; }
+  88.2% { stroke-dashoffset: 0;   opacity: 1; }
+  94.1% { stroke-dashoffset: 0;   opacity: 0; }
+  99.9% { stroke-dashoffset: 100; opacity: 0; }
+  100%  { stroke-dashoffset: 100; opacity: 1; }
+}
+.is-in-view .bike-rider { animation: bikeJourney 16s linear infinite; }
+.is-in-view .timeline-trail { animation: trailJourney 16s linear infinite; }
+
+/* ─── Timeline Dot Pulse Rings (one per node, 6 total) ─── */
+.timeline-dot::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid #00D4FF;
+  opacity: 0;
+}
+@keyframes pulseRing {
+  0%   { transform: scale(0.5); opacity: 1; }
+  15%  { transform: scale(2.5); opacity: 0; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+.is-in-view .dot-pulse-0::after { animation: pulseRing 16s infinite; animation-delay: 0s; }
+.is-in-view .dot-pulse-1::after { animation: pulseRing 16s infinite; animation-delay: 2.8s; }
+.is-in-view .dot-pulse-2::after { animation: pulseRing 16s infinite; animation-delay: 5.6s; }
+.is-in-view .dot-pulse-3::after { animation: pulseRing 16s infinite; animation-delay: 8.4s; }
+.is-in-view .dot-pulse-4::after { animation: pulseRing 16s infinite; animation-delay: 11.2s; }
+.is-in-view .dot-pulse-5::after { animation: pulseRing 16s infinite; animation-delay: 14s; }
