@@ -4,10 +4,10 @@ import { HiOutlineArrowDown, HiOutlineExternalLink } from 'react-icons/hi'
 import { FiGithub } from 'react-icons/fi'
 
 // ── Tooltip layout constants ──────────────────────────────────────────────────
-const TOOLTIP_W  = 260   // px — matches CSS width
-const TOOLTIP_H  = 115   // px — estimated rendered height (title + 3 lines)
-const GAP        = 14    // px — minimum space between tag edge and tooltip edge
-const MARGIN     = 16    // px — minimum distance from any viewport edge
+const TOOLTIP_W = 260   // px — matches CSS width
+const TOOLTIP_H = 115   // px — estimated rendered height (title + 3 lines)
+const GAP = 14    // px — minimum space between tag edge and tooltip edge
+const MARGIN = 16    // px — minimum distance from any viewport edge
 
 /**
  * computeTooltipPos
@@ -26,8 +26,8 @@ function computeTooltipPos(rect) {
   const vh = window.innerHeight
 
   // Centre points of the pill
-  const cx = rect.left + rect.width  / 2
-  const cy = rect.top  + rect.height / 2
+  const cx = rect.left + rect.width / 2
+  const cy = rect.top + rect.height / 2
 
   // Clamp helpers — keep tooltip inside viewport with MARGIN on every side
   const clampX = (x) => Math.min(Math.max(x, MARGIN), vw - TOOLTIP_W - MARGIN)
@@ -36,7 +36,7 @@ function computeTooltipPos(rect) {
   // 1. Above the pill
   if (rect.top - TOOLTIP_H - GAP >= MARGIN) {
     return {
-      top:  rect.top - TOOLTIP_H - GAP,
+      top: rect.top - TOOLTIP_H - GAP,
       left: clampX(cx - TOOLTIP_W / 2),
     }
   }
@@ -44,7 +44,7 @@ function computeTooltipPos(rect) {
   // 2. Below the pill
   if (rect.bottom + TOOLTIP_H + GAP <= vh - MARGIN) {
     return {
-      top:  rect.bottom + GAP,
+      top: rect.bottom + GAP,
       left: clampX(cx - TOOLTIP_W / 2),
     }
   }
@@ -52,14 +52,14 @@ function computeTooltipPos(rect) {
   // 3. Right of the pill
   if (rect.right + TOOLTIP_W + GAP <= vw - MARGIN) {
     return {
-      top:  clampY(cy - TOOLTIP_H / 2),
+      top: clampY(cy - TOOLTIP_H / 2),
       left: rect.right + GAP,
     }
   }
 
   // 4. Left of the pill (fallback)
   return {
-    top:  clampY(cy - TOOLTIP_H / 2),
+    top: clampY(cy - TOOLTIP_H / 2),
     left: Math.max(rect.left - TOOLTIP_W - GAP, MARGIN),
   }
 }
@@ -84,7 +84,7 @@ function computeTooltipPos(rect) {
  */
 function FloatingTag({ label, title, description, icon, className }) {
   const [visible, setVisible] = useState(false)
-  const [pos, setPos]         = useState({ top: 0, left: 0 })
+  const [pos, setPos] = useState({ top: 0, left: 0 })
   const pillRef = useRef(null)
 
   function show() {
