@@ -39,9 +39,9 @@ const timeline = [
   {
     id: 6,
     year: '2026',
-    title: 'Applying for MCC Website Team',
+    title: 'Got Selected in MCC Website Team',
     description:
-      'Presenting my portfolio and projects to join the Mithibai College website team — contributing skills in frontend development and UI design.',
+      'Selected to join the Mithibai College (MCC) website team — contributing skills in frontend development and UI/UX design.',
   },
 ]
 

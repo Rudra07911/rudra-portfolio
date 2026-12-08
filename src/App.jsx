@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import GreetingAnimation from './components/GreetingAnimation.jsx'
@@ -35,10 +35,10 @@ function PortfolioHome({ isDark, toggleDarkMode, greetingDone, setGreetingDone }
 
       {/* Main site content — only visible after the greeting finishes */}
       {greetingDone && (
-        <div className="relative bg-[#f2e9d0] dark:bg-[#080c14] transition-colors duration-300 min-h-screen">
+        <div className="relative bg-[#E8E1D5] dark:bg-[#192231] transition-colors duration-300 min-h-screen">
 
-          {/* Animated Background Canvas for Dark Mode */}
-          {isDark && <div className="bg-canvas"></div>}
+          {/* Subtle Architectural Grid Canvas */}
+          <div className="bg-canvas"></div>
 
           {/* Main content wrapper with relative z-index to stay above canvas */}
           <div className="relative z-10">
@@ -81,6 +81,11 @@ function App() {
   // greetingDone becomes true after the intro animation finishes.
   // Until then, the main content is hidden.
   const [greetingDone, setGreetingDone] = useState(false)
+
+  // Sync 'dark' class onto <html> so body and body-level portals (tooltips) respond to theme
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark)
+  }, [isDark])
 
   // Toggle between dark and light mode
   function toggleDarkMode() {

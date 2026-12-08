@@ -28,6 +28,7 @@ function WhatIBring() {
     >
       <div className="max-w-5xl mx-auto">
         <SectionHeading
+          number="06"
           title="What I Bring to a Team"
           subtitle="Technical skills matter — but so does how you work with people."
         />
@@ -41,7 +42,7 @@ function WhatIBring() {
               >
                 {/* Checkmark icon */}
                 <span
-                  className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center"
+                  className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-accent/10 dark:bg-accent/15 flex items-center justify-center"
                   aria-hidden="true"
                 >
                   <HiOutlineCheck className="w-3 h-3 text-accent" />

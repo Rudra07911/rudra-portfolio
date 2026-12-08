@@ -21,11 +21,12 @@ function About() {
   return (
     <section
       id="about"
-      className="section-padding bg-[#ebdcb9] dark:bg-gray-900/50"
+      className="section-padding bg-[#DDD4C5]/85 dark:bg-[#202B3D]/90 border-y border-stone-400/35 dark:border-sky-100/[0.06]"
       aria-label="About me"
     >
       <div className="max-w-5xl mx-auto">
         <SectionHeading
+          number="01"
           title="About Me"
           subtitle="A quick introduction to who I am and what drives me."
         />
@@ -63,7 +64,7 @@ function About() {
 
           {/* Right — values list */}
           <div className="glass-card p-8">
-            <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-5">
+            <h3 className="text-sm font-semibold text-stone-600 dark:text-slate-400 uppercase tracking-wider mb-5">
               What I Value
             </h3>
             <ul className="space-y-3">

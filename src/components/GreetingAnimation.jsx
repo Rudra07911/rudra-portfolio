@@ -54,13 +54,13 @@ function GreetingAnimation({ onComplete }) {
   }
 
   return (
-    <div className="fixed inset-0 flex flex-col items-center justify-between bg-[#f2e9d0] dark:bg-[#080c14] z-50 transition-colors duration-700">
+    <div className="fixed inset-0 flex flex-col items-center justify-between bg-[#E8E1D5] dark:bg-[#192231] z-50 transition-colors duration-700">
       
       {/* Spacer to push content to exact center */}
       <div className="flex-1"></div>
 
       <p
-        className="text-4xl md:text-6xl font-semibold text-gray-900 dark:text-[#f0f4ff] tracking-tight transition-all duration-700 ease-in-out text-center px-4"
+        className="text-4xl md:text-6xl font-semibold text-[#1E1D1A] dark:text-[#EDEAE2] tracking-tight transition-all duration-700 ease-in-out text-center px-4"
         style={{
           opacity: visible ? 1 : 0,
           transform: visible ? 'scale(1)' : 'scale(0.95)',

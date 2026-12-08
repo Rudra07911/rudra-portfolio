@@ -16,9 +16,9 @@ export default {
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
 
-      // Custom colours for a consistent Apple-inspired palette
+      // Custom colours for a cohesive studio palette
       colors: {
-        accent: '#0071e3', // Apple blue
+        accent: 'rgb(var(--accent) / <alpha-value>)',
       },
 
       // Smooth scroll animation timing

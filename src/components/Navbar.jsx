@@ -29,11 +29,18 @@ function Navbar({ isDark, onToggleDark }) {
   
   // Tracks if the user has scrolled past the Hero section completely
   const [isScrolled, setIsScrolled] = useState(false)
+  const [scrollProgress, setScrollProgress] = useState(0)
+  const [imgError, setImgError] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
+      const y = window.scrollY
       // Trigger the profile image earlier for a smoother transition
-      setIsScrolled(window.scrollY > 150)
+      setIsScrolled(y > 150)
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0
+      setScrollProgress(progress)
     }
     window.addEventListener('scroll', handleScroll, { passive: true })
     
@@ -48,9 +55,9 @@ function Navbar({ isDark, onToggleDark }) {
   }
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 bg-white/80 dark:bg-gray-950/80 backdrop-blur-md border-b border-gray-200/60 dark:border-white/10">
+    <header className="fixed top-0 left-0 right-0 z-40 bg-[#E8E1D5]/85 dark:bg-[#192231]/85 backdrop-blur-md border-b border-stone-400/35 dark:border-sky-100/[0.08] transition-colors duration-300">
       <nav
-        className={`max-w-5xl mx-auto px-6 flex items-center justify-between transition-all duration-[250ms] ease-in-out ${
+        className={`w-full px-6 md:px-10 flex items-center justify-between transition-all duration-[250ms] ease-in-out ${
           isScrolled ? 'h-[64px]' : 'h-[76px]'
         }`}
         aria-label="Main navigation"
@@ -70,33 +77,21 @@ function Navbar({ isDark, onToggleDark }) {
         >
           {/* Scroll-triggered Avatar Animation */}
           <div 
-            className={`flex-shrink-0 overflow-hidden rounded-full border border-gray-200 dark:border-white/10 transition-all duration-[250ms] ease-in-out origin-center ${
+            className={`flex-shrink-0 overflow-hidden rounded-full border border-stone-400/50 dark:border-sky-100/15 bg-[#DDD4C5] dark:bg-[#202B3D] flex items-center justify-center transition-all duration-[250ms] ease-in-out origin-center ${
               isScrolled ? 'w-7 h-7 sm:w-8 sm:h-8 opacity-100 scale-100 mr-2.5 sm:mr-3' : 'w-0 h-0 opacity-0 scale-95 mr-0'
             }`}
             aria-hidden="true"
           >
-            <img 
-              src="/rudra.jpg" 
-              alt="" 
-              className="w-full h-full object-cover"
-              data-step="0"
-              data-src1="/@fs/C:/Users/Rudra/.gemini/antigravity-ide/brain/d539deca-2374-4556-81b5-4f0b020bd6f9/rudra_profile_1784050099157.png"
-              data-src2="/@fs/C:/Users/Rudra/.gemini/antigravity-ide/brain/d539deca-2374-4556-81b5-4f0b020bd6f9/media__1784049565671.jpg"
-              onError={(e) => {
-                const step = parseInt(e.target.dataset.step || '0') + 1
-                e.target.dataset.step = step.toString()
-                if (step === 1 && e.target.dataset.src1) {
-                  e.target.src = e.target.dataset.src1
-                } else if (step === 2 && e.target.dataset.src2) {
-                  e.target.src = e.target.dataset.src2
-                } else {
-                  e.target.style.display = 'none'
-                  e.target.parentElement.classList.add('flex', 'items-center', 'justify-center', 'bg-gray-100', 'dark:bg-white/5')
-                  e.target.parentElement.innerHTML =
-                    '<span class="text-[13px] font-bold text-gray-400 dark:text-gray-500 leading-none">R</span>'
-                }
-              }}
-            />
+            {imgError ? (
+              <span className="text-[13px] font-bold text-zinc-400 dark:text-zinc-500 leading-none">R</span>
+            ) : (
+              <img
+                src="/Rudra%20Mistry%20photo.jpeg"
+                alt=""
+                className="w-full h-full object-cover object-top"
+                onError={() => setImgError(true)}
+              />
+            )}
           </div>
           
           <div className="flex flex-col justify-center overflow-hidden">
@@ -109,7 +104,7 @@ function Navbar({ isDark, onToggleDark }) {
               </span>
 
               {/* Subtitle */}
-              <span className={`text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap overflow-hidden transition-all duration-[250ms] ease-in-out origin-left flex items-center ${
+              <span className={`text-sm font-medium text-stone-600 dark:text-slate-400 whitespace-nowrap overflow-hidden transition-all duration-[250ms] ease-in-out origin-left flex items-center ${
                 isScrolled 
                   ? 'max-w-0 opacity-0 scale-95 lg:max-w-[300px] lg:opacity-100 lg:scale-100' 
                   : 'max-w-0 opacity-0 scale-95'
@@ -121,54 +116,56 @@ function Navbar({ isDark, onToggleDark }) {
           </div>
         </a>
 
-        {/* Desktop nav links */}
-        <ul className="hidden md:flex items-center gap-8" role="list">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors duration-200"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        {/* Right side: nav links + dark mode toggle + hamburger */}
+        <div className="flex items-center gap-8">
+          {/* Desktop nav links */}
+          <ul className="hidden md:flex items-center gap-7" role="list">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="text-sm text-stone-600 dark:text-slate-300 hover:text-stone-950 dark:hover:text-white transition-colors duration-200"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
 
-        {/* Right side: dark mode toggle + hamburger */}
-        <div className="flex items-center gap-3">
-          {/* Dark / Light toggle button */}
-          <button
-            onClick={onToggleDark}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors duration-200"
-          >
-            {isDark ? (
-              <HiOutlineSun className="w-5 h-5" />
-            ) : (
-              <HiOutlineMoon className="w-5 h-5" />
-            )}
-          </button>
+          <div className="flex items-center gap-3">
+            {/* Dark / Light toggle button */}
+            <button
+              onClick={onToggleDark}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="p-2 rounded-full text-stone-600 dark:text-slate-300 hover:bg-stone-300/40 dark:hover:bg-white/10 transition-colors duration-200"
+            >
+              {isDark ? (
+                <HiOutlineSun className="w-5 h-5" />
+              ) : (
+                <HiOutlineMoon className="w-5 h-5" />
+              )}
+            </button>
 
-          {/* Hamburger — visible only on mobile */}
-          <button
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label="Toggle mobile menu"
-            aria-expanded={menuOpen}
-            className="md:hidden p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors duration-200"
-          >
-            {menuOpen ? (
-              <HiOutlineX className="w-5 h-5" />
-            ) : (
-              <HiOutlineMenu className="w-5 h-5" />
-            )}
-          </button>
+            {/* Hamburger — visible only on mobile */}
+            <button
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label="Toggle mobile menu"
+              aria-expanded={menuOpen}
+              className="md:hidden p-2 rounded-full text-stone-600 dark:text-slate-300 hover:bg-stone-300/40 dark:hover:bg-white/10 transition-colors duration-200"
+            >
+              {menuOpen ? (
+                <HiOutlineX className="w-5 h-5" />
+              ) : (
+                <HiOutlineMenu className="w-5 h-5" />
+              )}
+            </button>
+          </div>
         </div>
       </nav>
 
       {/* Mobile dropdown menu */}
       {menuOpen && (
-        <div className="md:hidden border-t border-gray-200/60 dark:border-white/10 bg-white dark:bg-gray-950 px-6 py-4">
+        <div className="md:hidden border-t border-stone-400/35 dark:border-sky-100/[0.08] bg-[#E8E1D5] dark:bg-[#192231] px-6 py-4">
           <ul className="flex flex-col gap-4" role="list">
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -184,6 +181,13 @@ function Navbar({ isDark, onToggleDark }) {
           </ul>
         </div>
       )}
+
+      {/* Subtle reading progress hairline */}
+      <div
+        className="absolute bottom-0 left-0 h-[2px] bg-accent/80 transition-[width] duration-75 pointer-events-none"
+        style={{ width: `${scrollProgress}%` }}
+        aria-hidden="true"
+      />
     </header>
   )
 }

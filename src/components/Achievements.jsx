@@ -11,11 +11,12 @@ function Achievements() {
   return (
     <section
       id="achievements"
-      className="section-padding bg-[#ebdcb9] dark:bg-gray-900/50"
+      className="section-padding bg-[#DDD4C5]/85 dark:bg-[#202B3D]/90 border-y border-stone-400/35 dark:border-sky-100/[0.06]"
       aria-label="Achievements"
     >
       <div className="max-w-5xl mx-auto">
         <SectionHeading
+          number="05"
           title="Achievements"
           subtitle="Beyond academics — real-world recognition."
         />
@@ -25,7 +26,7 @@ function Achievements() {
 
           {/* Icon + Title row */}
           <div className="flex items-start gap-4">
-            <div className="p-2.5 bg-blue-50 dark:bg-blue-950/50 rounded-xl flex-shrink-0">
+            <div className="p-2.5 bg-accent/10 dark:bg-accent/15 rounded-xl flex-shrink-0">
               <HiOutlineStar
                 className="w-5 h-5 text-accent"
                 aria-hidden="true"
@@ -47,7 +48,7 @@ function Achievements() {
                 {['Communication', 'Presentation', 'Professionalism'].map((tag) => (
                   <span
                     key={tag}
-                    className="text-xs font-medium text-accent bg-blue-50 dark:bg-blue-950/50 px-2.5 py-1 rounded-full"
+                    className="text-xs font-medium text-accent bg-accent/10 dark:bg-accent/15 px-2.5 py-1 rounded-full"
                   >
                     {tag}
                   </span>

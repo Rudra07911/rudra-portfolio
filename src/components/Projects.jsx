@@ -13,7 +13,7 @@ import { HiOutlineLockClosed, HiOutlineArrowRight } from 'react-icons/hi'
  */
 function TechBadge({ name }) {
   return (
-    <span className="text-xs font-medium bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 px-2.5 py-1 rounded-full">
+    <span className="text-xs font-medium bg-[#E4DDD0] dark:bg-white/10 text-stone-700 dark:text-slate-300 border border-stone-400/25 dark:border-white/[0.06] px-2.5 py-1 rounded-full">
       {name}
     </span>
   )
@@ -41,7 +41,7 @@ function ProjectCard({ project }) {
 
         {/* Private repo indicator */}
         {project.isPrivate && (
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-white/10 px-2.5 py-1 rounded-full flex-shrink-0">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-stone-600 dark:text-slate-300 bg-[#E4DDD0] dark:bg-white/10 px-2.5 py-1 rounded-full flex-shrink-0">
             <HiOutlineLockClosed className="w-3 h-3" aria-hidden="true" />
             Private
           </span>
@@ -89,6 +89,7 @@ function Projects() {
     >
       <div className="max-w-5xl mx-auto">
         <SectionHeading
+          number="04"
           title="Featured Projects"
           subtitle="Real software built for real use cases."
         />

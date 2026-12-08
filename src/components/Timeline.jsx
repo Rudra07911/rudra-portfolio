@@ -67,6 +67,7 @@ function Timeline() {
     >
       <div className="max-w-4xl mx-auto">
         <SectionHeading
+          number="02"
           title="My Journey"
           subtitle="Key milestones in my education and development."
         />
@@ -75,11 +76,11 @@ function Timeline() {
           {/* Continuous SVG Background Track */}
           <svg className="absolute inset-0 w-full h-full pointer-events-none z-0" xmlns="http://www.w3.org/2000/svg">
             {/* Desktop Track */}
-            <path d={desktopPath} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="hidden md:block text-gray-200 dark:text-white/10" />
+            <path d={desktopPath} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="hidden md:block text-stone-400/50 dark:text-white/10" />
             <path d={desktopPath} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" pathLength="100" strokeDasharray="100" strokeDashoffset="100" className="hidden md:block text-accent timeline-trail" />
 
             {/* Mobile Track */}
-            <path d={mobilePath} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="md:hidden text-gray-200 dark:text-white/10" />
+            <path d={mobilePath} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="md:hidden text-stone-400/50 dark:text-white/10" />
             <path d={mobilePath} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" pathLength="100" strokeDasharray="100" strokeDashoffset="100" className="md:hidden text-accent timeline-trail" />
           </svg>
 
@@ -124,13 +125,13 @@ function Timeline() {
                   {/* Node Content */}
                   <div className="absolute left-[100px] md:left-[120px] right-4 top-1/2 -translate-y-1/2">
                     {/* Year badge — bold and prominent for immediate readability */}
-                    <span className="inline-block text-sm font-extrabold text-accent bg-blue-50 dark:bg-blue-950/50 px-4 py-1.5 rounded-full mb-2.5 border border-blue-200 dark:border-blue-800 tracking-wider">
+                    <span className="inline-block text-sm font-extrabold text-accent bg-accent/10 dark:bg-accent/15 px-4 py-1.5 rounded-full mb-2.5 border border-accent/25 tracking-wider">
                       {item.year}
                     </span>
                     <h3 className="text-sm md:text-lg font-semibold text-gray-900 dark:text-white mb-1 md:mb-2">
                       {item.title}
                     </h3>
-                    <p className="text-[11px] md:text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                    <p className="text-[11px] md:text-sm text-stone-600 dark:text-slate-300 leading-relaxed">
                       {item.description}
                     </p>
                   </div>

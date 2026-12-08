@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { HiOutlineArrowDown, HiOutlineExternalLink } from 'react-icons/hi'
-import { FiGithub } from 'react-icons/fi'
+import { FiGithub, FiCpu, FiTrendingUp, FiUsers, FiBriefcase } from 'react-icons/fi'
+import { SiFirebase } from 'react-icons/si'
 
 // ── Tooltip layout constants ──────────────────────────────────────────────────
 const TOOLTIP_W = 260   // px — matches CSS width
@@ -76,10 +77,10 @@ function computeTooltipPos(rect) {
  * Mobile:  tap to show / tap outside to hide.
  *
  * Props:
- *   label       — emoji + text shown on the pill
+ *   label       — text shown on the pill
  *   title       — bold heading inside the tooltip
  *   description — 2–3 line evidence-based explanation
- *   icon        — emoji for the tooltip header
+ *   icon        — vector icon component for the pill and tooltip header
  *   className   — ft1–ft5 for absolute positioning inside hero-photo-wrap
  */
 function FloatingTag({ label, title, description, icon, className }) {
@@ -126,7 +127,8 @@ function FloatingTag({ label, title, description, icon, className }) {
         aria-expanded={visible}
         aria-label={title}
       >
-        {label}
+        <span className="ft-pill-icon" aria-hidden="true">{icon}</span>
+        <span>{label}</span>
       </div>
 
       {/*
@@ -161,6 +163,8 @@ function FloatingTag({ label, title, description, icon, className }) {
  * The first section a visitor sees.
  */
 function Hero() {
+  const [imgError, setImgError] = useState(false)
+
   /*
    * 5 floating tags.
    * Positions chosen so right-side tags (ft1, ft2, ft3) and left-side
@@ -169,43 +173,43 @@ function Hero() {
    */
   const floatingTags = [
     {
-      label: '🤖 AI',
+      label: 'AI',
       title: 'AI-Assisted Development',
       description:
         'I use AI as a development partner to accelerate projects while taking time to understand the architecture, technologies, and implementation behind the code.',
-      icon: '🤖',
+      icon: <FiCpu className="w-3.5 h-3.5" />,
       className: 'ft1',
     },
     {
-      label: '🔥 Firebase',
+      label: 'Firebase',
       title: 'Firebase',
       description:
         'Integrated Firebase Authentication and Cloud Database into practical applications to support secure login and real-time data synchronization.',
-      icon: '🔥',
+      icon: <SiFirebase className="w-3.5 h-3.5" />,
       className: 'ft2',
     },
     {
-      label: '⚡ Quick Learner',
+      label: 'Quick Learner',
       title: 'Quick Learner',
       description:
         'Built practical projects using modern tools like Firebase, Google AI Studio, and Antigravity by picking up new technologies and applying them quickly.',
-      icon: '⚡',
+      icon: <FiTrendingUp className="w-3.5 h-3.5" />,
       className: 'ft3',
     },
     {
-      label: '🤝 Team Player',
+      label: 'Team Player',
       title: 'Team Player',
       description:
         'Worked on academic and hackathon projects while valuing collaboration, communication, and helping teammates achieve shared goals.',
-      icon: '🤝',
+      icon: <FiUsers className="w-3.5 h-3.5" />,
       className: 'ft4',
     },
     {
-      label: '🎯 Professionalism',
+      label: 'Professionalism',
       title: 'Professionalism',
       description:
         'Represented my school in presentation competitions and always focus on structured, respectful, professional communication while working on projects.',
-      icon: '🎯',
+      icon: <FiBriefcase className="w-3.5 h-3.5" />,
       className: 'ft5',
     },
   ]
@@ -225,15 +229,15 @@ function Hero() {
               Portfolio
             </p>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-tight tracking-tight mb-4">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#1E1D1A] dark:text-[#EDEAE2] leading-tight tracking-tight mb-4">
               Hi, I'm Rudra.
             </h1>
 
-            <p className="text-lg md:text-xl text-gray-500 dark:text-gray-400 font-medium mb-6">
+            <p className="text-lg md:text-xl text-stone-700 dark:text-slate-300 font-medium mb-6">
               Second Year B.Sc. Computer Science Student
             </p>
 
-            <p className="text-base text-gray-600 dark:text-gray-400 leading-relaxed max-w-xl mb-8">
+            <p className="text-base text-stone-600 dark:text-slate-400 leading-relaxed max-w-xl mb-8">
               I enjoy building practical software, exploring artificial intelligence, and
               continuously improving my technical skills through real-world projects. I value
               professionalism, teamwork, and continuous learning.
@@ -242,7 +246,7 @@ function Hero() {
             <div className="flex flex-wrap justify-center md:justify-start gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm font-medium rounded-full hover:opacity-80 transition-opacity duration-200"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1E1D1A] dark:bg-[#EDEAE2] text-[#E8E1D5] dark:text-[#192231] text-sm font-medium rounded-full hover:opacity-85 transition-opacity duration-200"
               >
                 View Projects
                 <HiOutlineArrowDown className="w-4 h-4" />
@@ -254,7 +258,7 @@ function Hero() {
                 download="Rudra_Mistry_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 border border-gray-300 dark:border-white/20 text-gray-700 dark:text-gray-200 text-sm font-medium rounded-full hover:bg-gray-50 dark:hover:bg-white/10 transition-colors duration-200"
+                className="inline-flex items-center gap-2 px-5 py-2.5 border border-stone-400/70 dark:border-sky-100/20 text-stone-800 dark:text-slate-200 text-sm font-medium rounded-full hover:bg-stone-400/20 dark:hover:bg-white/10 transition-colors duration-200"
                 aria-label="Download resume (PDF)"
               >
                 Download Resume
@@ -265,7 +269,7 @@ function Hero() {
                 href="https://github.com/Rudra07911"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 border border-gray-300 dark:border-white/20 text-gray-700 dark:text-gray-200 text-sm font-medium rounded-full hover:bg-gray-50 dark:hover:bg-white/10 transition-colors duration-200"
+                className="inline-flex items-center gap-2 px-5 py-2.5 border border-stone-400/70 dark:border-sky-100/20 text-stone-800 dark:text-slate-200 text-sm font-medium rounded-full hover:bg-stone-400/20 dark:hover:bg-white/10 transition-colors duration-200"
                 aria-label="Visit GitHub profile (opens in new tab)"
               >
                 <FiGithub className="w-4 h-4" />
@@ -280,29 +284,17 @@ function Hero() {
               <div className="hero-photo-glow"></div>
               <div className="hero-photo-ring"></div>
 
-              <div className="hero-photo bg-gray-100 dark:bg-transparent">
-                <img
-                  src="/rudra.jpg"
-                  alt="Rudra — Developer"
-                  className="w-full h-full object-cover"
-                  data-step="0"
-                  data-src1="/@fs/C:/Users/Rudra/.gemini/antigravity-ide/brain/d539deca-2374-4556-81b5-4f0b020bd6f9/rudra_profile_1784050099157.png"
-                  data-src2="/@fs/C:/Users/Rudra/.gemini/antigravity-ide/brain/d539deca-2374-4556-81b5-4f0b020bd6f9/media__1784049565671.jpg"
-                  onError={(e) => {
-                    const step = parseInt(e.target.dataset.step || '0') + 1
-                    e.target.dataset.step = step.toString()
-                    if (step === 1 && e.target.dataset.src1) {
-                      e.target.src = e.target.dataset.src1
-                    } else if (step === 2 && e.target.dataset.src2) {
-                      e.target.src = e.target.dataset.src2
-                    } else {
-                      e.target.style.display = 'none'
-                      e.target.parentElement.classList.add('flex', 'items-center', 'justify-center', 'bg-gray-100', 'dark:bg-white/5')
-                      e.target.parentElement.innerHTML =
-                        '<span class="text-5xl font-bold text-gray-300 dark:text-gray-600">R</span>'
-                    }
-                  }}
-                />
+              <div className="hero-photo bg-[#DDD4C5] dark:bg-[#202B3D] flex items-center justify-center">
+                {imgError ? (
+                  <span className="text-5xl font-bold text-zinc-400 dark:text-zinc-600">R</span>
+                ) : (
+                  <img
+                    src="/Rudra%20Mistry%20photo.jpeg"
+                    alt="Rudra Mistry — Developer"
+                    className="w-full h-full object-cover"
+                    onError={() => setImgError(true)}
+                  />
+                )}
               </div>
 
               {/* 5 floating tags — tooltips rendered via portal at body level */}

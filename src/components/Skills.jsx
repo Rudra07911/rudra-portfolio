@@ -15,11 +15,11 @@ function SkillBadge({ name, variant }) {
   // Map variant to Tailwind classes
   const variants = {
     primary:
-      'bg-gray-900 dark:bg-white text-white dark:text-gray-900',
+      'bg-[#1E1D1A] dark:bg-[#EDEAE2] text-[#E8E1D5] dark:text-[#192231]',
     secondary:
-      'bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-gray-200',
+      'bg-[#E4DDD0] dark:bg-white/10 text-stone-800 dark:text-slate-200 border border-stone-400/30 dark:border-white/[0.06]',
     outline:
-      'border border-gray-300 dark:border-white/20 text-gray-600 dark:text-gray-300',
+      'border border-stone-400/60 dark:border-white/20 text-stone-700 dark:text-slate-300',
   }
 
   return (
@@ -44,7 +44,7 @@ function SkillBadge({ name, variant }) {
 function SkillGroup({ title, items, variant }) {
   return (
     <div className="glass-card p-6 hover-lift">
-      <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">
+      <h3 className="text-sm font-semibold text-stone-600 dark:text-slate-400 uppercase tracking-wider mb-4">
         {title}
       </h3>
       <div className="flex flex-wrap gap-2">
@@ -66,11 +66,12 @@ function Skills() {
   return (
     <section
       id="skills"
-      className="section-padding bg-[#ebdcb9] dark:bg-gray-900/50"
+      className="section-padding bg-[#DDD4C5]/85 dark:bg-[#202B3D]/90 border-y border-stone-400/35 dark:border-sky-100/[0.06]"
       aria-label="Skills"
     >
       <div className="max-w-5xl mx-auto">
         <SectionHeading
+          number="03"
           title="Technical Skills"
           subtitle="Languages, tools, and concepts I work with."
         />
